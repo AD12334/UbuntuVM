@@ -1,0 +1,21 @@
+---
+- name: Ensure user 'developer' exists
+  user:
+    name: developer
+    comment: Developer User
+    shell: /bin/bash
+    state: present
+    create_home: yes
+    password: "{{ 'developer' | password_hash('sha512') }}"
+  become: yes
+
+- name: add 'developer' to sudo group
+  user:
+    name: developer
+    groups: sudo
+    append: yes
+  become: yes
+
+- name: Display user credentials
+  debug:
+    msg: "Created user 'developer' with password 'developer'. You can use these credentials to log in."

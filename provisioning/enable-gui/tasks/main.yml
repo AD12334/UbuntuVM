@@ -1,0 +1,11 @@
+- name: set graphical boot as default
+  command: systemctl set-default graphical.target
+  become: yes
+
+- name: Enable and start display manager service
+  systemd:
+    name: gdm3
+    enabled: yes
+    state: started
+  become: yes
+

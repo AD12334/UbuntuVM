@@ -1,0 +1,1 @@
+{"virtualbox":{"/home/dev/Desktop/DevVM_Shared_Folder":{"type":"virtualbox","automount":true,"guestpath":"/home/dev/Desktop/DevVM_Shared_Folder","hostpath":"C:/ubuntuVM/DevVM_Shared_Folder","disabled":false,"__vagrantfile":true},"/vagrant":{"guestpath":"/vagrant","hostpath":"C:/ubuntuVM","disabled":false,"__vagrantfile":true}}}

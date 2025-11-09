@@ -1,0 +1,48 @@
+---
+- name: install X Windows System
+  apt:
+    name: xorg
+    state: present
+    update_cache: yes
+  become: yes
+
+- name: install UBUNTU GNOME desktop environment
+  apt:
+    name:
+      - ubuntu-desktop
+      - gnome-shell
+      - ubuntu-gnome-desktop
+      - gnome-tweaks
+      - gnome-shell-extensions
+    state: present
+    update_cache: yes
+  become: yes
+  environment:
+    DEBIAN_FRONTEND: noninteractive
+
+- name: Install python pip and development tools
+  apt:
+      name:
+        - python3-pip
+        - build-essential
+        - libssl-dev
+        - libffi-dev
+        - python3-dev
+        - gcc
+      state: present
+      update_cache: yes
+  become: yes
+
+- pip:
+    name: psutil==4.0.0
+  become: yes
+
+- name: get default runlevel
+  command: systemctl get-default
+  register: runlevel_output
+  become: yes
+
+- name: set default runlevel to graphical.target if not already set
+  command: systemctl set-default graphical.target
+  when: runlevel_output.stdout != "graphical.target"
+  become: yes

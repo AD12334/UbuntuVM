@@ -1,0 +1,15 @@
+---
+- name: Install dependencies for Chrome
+  apt:
+    name:
+      - wget
+      - ca-certificates
+    state: present
+    update_cache: yes
+  become: yes
+
+- name: Download and install Google Chrome
+  apt:
+    deb: https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+    state: present
+  become: yes

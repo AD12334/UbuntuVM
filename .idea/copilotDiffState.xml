@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/provisioning/playbook.yml">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/provisioning/playbook.yml" />
+              <option name="originalContent" value="---&#10;- hosts: all&#10;  become: yes&#10;  connection: local&#10;  roles:&#10;    - role: users&#10;      tags: users&#10;    - role: gnome&#10;      tags: gnome&#10;    - role: java&#10;      tags: java&#10;    - role: installMlocate&#10;      tags: installMlocate&#10;    - role: update-locale&#10;      tags: update-locale&#10;    - role: vim&#10;      tags: vim&#10;    - role: enable-gui&#10;      tags: enable-gui" />
+              <option name="updatedContent" value="---&#10;- hosts: all&#10;  become: yes&#10;  connection: local&#10;  roles:&#10;    - role: users&#10;      tags: users&#10;    - role: gnome&#10;      tags: gnome&#10;    - role: java&#10;      tags: java&#10;    - role: installMlocate&#10;      tags: installMlocate&#10;    - role: update-locale&#10;      tags: update-locale&#10;    - role: vim&#10;      tags: vim&#10;    - role: enable-gui&#10;      tags: enable-gui&#10;    - role: install_chrome&#10;      tags: chrome" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

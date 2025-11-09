@@ -1,0 +1,84 @@
+---
+- name: Get location data from ip-api
+  uri:
+    url: http://ip-api.com/json
+    return_content: yes
+  register: location_data
+
+- name: Set location variable
+  set_fact:
+    location: "{{ location_data.json.country }}"
+
+- name: Set location_timezone variable
+  set_fact:
+    location_timezone:
+      Ireland: "Europe/Dublin"
+      United States: "America/New_York"
+      United Kingdom: "Europe/London"
+      India: "Asia/Kolkata"
+      Brazil: "America/Sao_Paulo"
+      Australia: "Australia/Sydney"
+
+- name: Set timezone based on location
+  timezone:
+    name: "{{ location_timezone[location] }}"
+
+- name: Set input sources
+  become: yes
+  become_user: developer
+  blockinfile:
+    path: /home/developer/.bashrc
+    block: |
+      if [ "$DISPLAY" ]; then
+        gsettings set org.gnome.desktop.input-sources sources "[('xkb', 'ie')]"
+        gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing'
+        gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-timeout 0
+        gsettings set org.gnome.desktop.session idle-delay 0
+      fi
+
+- name: Enable automatic login for developer
+  become: yes
+  block:
+    - name: Ensure GDM3 config directory exists
+      file:
+        path: /etc/gdm3
+        state: directory
+        mode: 0755
+
+    - name: Check if GDM3 custom.conf exists
+      stat:
+        path: /etc/gdm3/custom.conf
+      register: gdm3_conf
+
+    - name: Create GDM3 custom.conf if it doesn't exist
+      copy:
+        content: |
+          # GDM configuration storage
+          [daemon]
+          # Uncomment the line below to force the login screen to use Xorg
+          #WaylandEnable=false
+
+          [security]
+
+          [xdmcp]
+
+          [chooser]
+
+          [debug]
+        dest: /etc/gdm3/custom.conf
+        mode: 0644
+      when: not gdm3_conf.stat.exists
+
+    - name: Enable automatic login for developer in GDM3
+      lineinfile:
+        path: /etc/gdm3/custom.conf
+        regexp: '^#?AutomaticLoginEnable='
+        line: 'AutomaticLoginEnable=True'
+        insertafter: '^\[daemon\]'
+
+    - name: Set automatic login user to developer in GDM3
+      lineinfile:
+        path: /etc/gdm3/custom.conf
+        regexp: '^#?AutomaticLogin='
+        line: 'AutomaticLogin=developer'
+        insertafter: '^AutomaticLoginEnable='

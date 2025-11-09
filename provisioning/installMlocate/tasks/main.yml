@@ -1,0 +1,10 @@
+---
+- name: Install mlocate package
+  apt:
+    name: mlocate
+    state: present
+    update_cache: yes
+  become: yes
+
+- name: Update mlocate database
+  command: updatedb

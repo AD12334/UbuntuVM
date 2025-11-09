@@ -1,0 +1,35 @@
+---
+- name: Update apt cache
+  apt:
+    update_cache: yes
+  become: yes
+
+- name: install OpenJDK 21
+  apt:
+    name: openjdk-21-jdk
+    state: present
+  become: yes
+
+- name: install openjdk development package
+  apt:
+    name: openjdk-21-jdk-headless
+    state: present
+  become: yes
+
+- name: set JAVA_HOME environment variable
+  copy:
+    dest: /etc/profile.d/java_home.sh
+    content: |
+      export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+      export PATH=$JAVA_HOME/bin:$PATH
+    mode: '0755'
+  become: yes
+
+- name: Verify Java installation
+  command: java -version
+  register: java_version_output
+  changed_when: false
+
+- name: Display Java version
+  debug:
+    var: java_version_output.stdout_lines

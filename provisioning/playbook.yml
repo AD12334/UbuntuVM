@@ -1,0 +1,21 @@
+---
+- hosts: all
+  become: yes
+  connection: local
+  roles:
+    - role: users
+      tags: users
+    - role: gnome
+      tags: gnome
+    - role: java
+      tags: java
+    - role: installMlocate
+      tags: installMlocate
+    - role: update-locale
+      tags: update-locale
+    - role: vim
+      tags: vim
+    - role: enable-gui
+      tags: enable-gui
+    - role: install_chrome
+      tags: chrome
